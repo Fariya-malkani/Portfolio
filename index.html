@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fariya Malkani - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://via.placeholder.com/1200x400/ffffff/000000?text=Background+Pattern') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .intro {
+            padding: 50px 0;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .intro p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-weight: 300;
+        }
+
+        .about {
+            padding: 50px 0;
+            background-color: rgba(249, 249, 249, 0.9);
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 2s ease-out;
+        }
+
+        .about h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+
+        .skills {
+            padding: 50px 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .skills h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .skill {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 220px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .skill:hover::before {
+            left: 100%;
+        }
+
+        .skill:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .skill i {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .skill h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .skill p {
+            font-weight: 300;
+        }
+
+        .certifications {
+            padding: 50px 0;
+            background-color: rgba(249, 249, 249, 0.9);
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 3s ease-out;
+        }
+
+        .certifications h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .certifications-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .certification {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 280px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certification::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .certification:hover::before {
+            left: 100%;
+        }
+
+        .certification:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .certification i {
+            font-size: 3em;
+            color: #fcb69f;
+            margin-bottom: 15px;
+        }
+
+        .certification h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .certification p {
+            font-weight: 300;
+        }
+
+        .contact {
+            padding: 50px 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: fadeIn 3.5s ease-out;
+        }
+
+        .contact h2 {
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .contact p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .contact a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .contact a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .contact i {
+            margin-right: 10px;
+            font-size: 1.5em;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            .intro p {
+                font-size: 1.1em;
+            }
+            .about p {
+                font-size: 1em;
+            }
+            .skills-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .skill {
+                width: 90%;
+            }
+            .certifications-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .certification {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Fariya Malkani</h1>
+        </div>
+    </header>
+
+    <section class="intro">
+        <div class="container">
+            <p>Hello! I'm Fariya Malkani, a passionate web developer with a keen interest in creating clean and user-friendly websites. I enjoy turning ideas into digital experiences and am always eager to learn new technologies.</p>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>I am a dedicated web developer with a background in design and technology. My journey began with a fascination for how websites work, leading me to master various tools and languages. Outside of coding, I love exploring new places, reading tech blogs, and contributing to open-source projects. I'm committed to delivering high-quality work and building meaningful connections in the tech community.</p>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <h2>My Skills</h2>
+            <div class="skills-list">
+                <div class="skill">
+                    <i class="fab fa-wordpress"></i>
+                    <h3>WordPress</h3>
+                    <p>Experienced in building and customizing WordPress websites.</p>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML</h3>
+                    <p>Proficient in structuring web pages with semantic HTML.</p>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS</h3>
+                    <p>Skilled in styling websites with modern CSS techniques.</p>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-js-square"></i>
+                    <h3>Basic JavaScript</h3>
+                    <p>Knowledgeable in adding interactivity with JavaScript.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="certifications">
+        <div class="container">
+            <h2>My Certifications</h2>
+            <div class="certifications-list">
+                <div class="certification">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Responsive Web Design Certification</h3>
+                    <p>Earned from freeCodeCamp, focusing on HTML, CSS, and responsive design.</p>
+                </div>
+                <div class="certification">
+                    <i class="fas fa-certificate"></i>
+                    <h3>JavaScript Algorithms and Data Structures</h3>
+                    <p>Certified by freeCodeCamp for proficiency in JavaScript programming.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <p><i class="fab fa-linkedin"></i><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/fariya-malkani" target="_blank">linkedin.com/in/fariya-malkani</a></p>
+            <p><i class="fas fa-envelope"></i><strong>Email:</strong> <a href="mailto:fariya.malkani@gmail.com">fariya.malkani@gmail.com</a></p>
+        </div>
+    </section>
+</body>
+</html>
